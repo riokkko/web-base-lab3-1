@@ -47,7 +47,7 @@ export function replaceNodes() {
 
     const secondLevelNodes = tree.querySelectorAll('.item_2');
 
-    secondLevelNodes.forEach((node) => {
+    Array.from(secondLevelNodes).forEach((node) => {
         const section = document.createElement('section');
         section.className = node.className;
 
@@ -55,7 +55,9 @@ export function replaceNodes() {
             section.appendChild(node.firstChild);
         }
 
-        node.parentNode.replaceChild(section, node);
+        if (node.parentNode) {
+            node.parentNode.replaceChild(section, node);
+        }
     });
 
     return tree;
